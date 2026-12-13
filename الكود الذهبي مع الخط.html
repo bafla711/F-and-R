@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>دعوة زفاف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marhey:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --g1:#F3E7C4; --g2:#DFC57B; --g3:#C9A84C; --g4:#8A6D25;
+  --font-t:'Reem Kufi','Marhey',serif;
+  --font-v:'Amiri',serif;
+  --font-a:'Marhey','Reem Kufi',sans-serif;
+  --gold-grad:linear-gradient(115deg,#8A6D25 0%,#C9A84C 18%,#F3E7C4 38%,#DFC57B 52%,#C9A84C 70%,#F3E7C4 88%,#9C7C2E 100%);
+  --vein-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='1100'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.005 0.010' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.87 0 0 0 0 0.77 0 0 0 0 0.48 -18 0 0 0 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --vein-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='1100'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.012 0.018' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -26 0 0 0 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --cw:min(88vw, calc(min(78vh,620px)*.6));
+}
+@supports (height:100svh){:root{--cw:min(88vw, calc(min(78svh,620px)*.6));}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;background:#050507}
+body{font-family:var(--font-v);color:#EADFC0;background:#050507;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:not(.opened),body.modal-open{overflow:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:
+  radial-gradient(ellipse at 50% 18%,#1d170a 0%,transparent 60%),
+  radial-gradient(ellipse at 50% 110%,#16110a 0%,transparent 55%),#050507}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- أدوات مشتركة ---------- */
+.chamfer{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+
+.gold-edge{--c:18px;padding:2px;background:var(--gold-grad);position:relative;overflow:hidden}
+.gold-edge>.inner{--c:16px}
+.gold-edge::before{content:'';position:absolute;top:0;bottom:0;left:0;width:60%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.8),transparent);
+  transform:translateX(-130%);animation:sweep 6s ease-in-out infinite;animation-play-state:paused}
+.gold-edge.live::before{animation-play-state:running}
+@keyframes sweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(330%)}}
+
+.marble{position:relative;isolation:isolate;background:
+  radial-gradient(120% 70% at 20% 0%,rgba(255,255,255,.07),transparent 55%),
+  linear-gradient(160deg,#18181c,#0A0A0D 50%,#17171B)}
+.marble::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--vein-a) center/cover,var(--vein-b) 30% 60%/cover;opacity:.55}
+
+.gold-text{background:var(--gold-grad);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero .gold-text{background-size:200% 100%;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+body.hero-off .hero *{animation-play-state:paused!important}
+
+/* ---------- الجسيمات ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* ---------- زر الموسيقى ---------- */
+.music{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(223,197,123,.55);background:rgba(8,8,10,.82);
+  display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.music:active{transform:scale(.92)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:3px;height:100%;background:var(--g2);border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.45s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.music.off .eq i{animation-play-state:paused;transform:scaleY(.2)}
+.music.off::after{content:'';position:absolute;width:26px;height:2px;background:var(--g2);transform:rotate(-45deg);box-shadow:0 0 0 1px rgba(5,5,7,.8)}
+
+/* ---------- البوابة السينمائية ---------- */
+.gate{position:fixed;inset:0;z-index:15;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer;background:transparent}
+.door{position:absolute;top:0;bottom:0;width:50.3%;background:
+  radial-gradient(ellipse at 100% 50%,#14110a 0%,#060608 70%),#050507}
+.door-l{left:0;border-right:1px solid rgba(223,197,123,.28)}
+.door-r{right:0;border-left:1px solid rgba(223,197,123,.28)}
+.door-r{background:radial-gradient(ellipse at 0% 50%,#14110a 0%,#060608 70%),#050507}
+.rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(243,231,196,.55) 0 3deg,transparent 3deg 13deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 52%);mask-image:radial-gradient(circle,#000 0,transparent 52%)}
+.burst{position:absolute;left:50%;top:50%;width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,#F3E7C4 18%,rgba(223,197,123,.7) 40%,rgba(201,168,76,0) 70%)}
+.flash{position:absolute;inset:0;background:#F3E7C4;opacity:0;pointer-events:none}
+.seal-wrap{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-96px 0 0 -88px;perspective:700px}
+.seal-glow{position:absolute;inset:-70%;border-radius:50%;pointer-events:none;opacity:.7;
+  background:radial-gradient(circle,rgba(223,197,123,.5),rgba(223,197,123,0) 62%)}
+.seal{position:absolute;inset:0;transform-style:flat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(223,197,123,.35))}
+.seal-half{position:absolute;inset:0}
+
+.h-l{clip-path:polygon(0 0,52% 0,46% 18%,54% 36%,45% 54%,53% 72%,48% 100%,0 100%)}
+
+.h-r{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,53% 72%,45% 54%,54% 36%,46% 18%)}
+
+.seal-face{position:absolute;inset:0;border-radius:50%;background:
+
+  radial-gradient(circle at 30% 26%,#FFF7DA 0%,#F3E7C4 14%,#DFC57B 38%,#C9A84C 66%,#7A5E1C 100%);
+
+  box-shadow:inset 0 0 0 5px rgba(122,94,28,.55),inset 0 0 0 7px rgba(255,244,205,.55),inset 0 -10px 16px rgba(90,60,10,.55),inset 0 10px 14px rgba(255,250,225,.65)}
+
+.seal-dots{position:absolute;inset:8%;border-radius:50%;border:3px dotted rgba(90,62,10,.55)}
+
+.seal-ring{position:absolute;inset:19%;border-radius:50%;border:1.5px solid rgba(90,62,10,.6);box-shadow:0 1px 0 rgba(255,244,205,.7),inset 0 1px 0 rgba(255,244,205,.5)}
+
+.seal-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;
+
+  font-family:var(--font-t);color:#7B5D18;text-shadow:0 1px 0 rgba(255,244,205,.9),0 -1px 0 rgba(60,40,5,.55)}
+
+.seal-text small{font-size:13px}
+
+.seal-text b{font-size:25px;font-weight:700}
+
+.gate-hint{position:absolute;left:0;right:0;bottom:calc(13vh + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--font-v);font-size:1.25rem;color:var(--g2);letter-spacing:.04em;animation:breathe 2.6s ease-in-out infinite}
+
+.gate-hint small{display:block;margin-top:6px;font-size:.85rem;opacity:.65}
+
+
+
+/* ---------- المشهد ---------- */
+
+.scene{position:relative;z-index:2;visibility:hidden;opacity:0}
+
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;padding:calc(env(safe-area-inset-top,0px) + 3vh) 0 7vh}
+
+.hero-card{will-change:transform}
+
+.shadow-wrap{perspective:1000px;position:relative;isolation:isolate}
+
+.shadow-wrap::before{content:'';position:absolute;z-index:-1;left:-8%;right:-8%;top:6%;bottom:-9%;pointer-events:none;
+
+  background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.5) 58%,transparent 100%)}
+
+.shadow-wrap::after{content:'';position:absolute;z-index:-1;inset:-5%;pointer-events:none;
+
+  background:radial-gradient(closest-side,rgba(223,197,123,.13),transparent)}
+
+.card-3d{position:relative;width:var(--cw);height:calc(var(--cw)/.6);--u:calc(var(--cw)/100);--c:calc(var(--u)*6);
+
+  background:conic-gradient(from var(--ang,135deg),#8A6D25,#F3E7C4,#C9A84C,#5C4713,#DFC57B,#FFF7DA,#8A6D25);
+
+  will-change:transform;touch-action:pan-y}
+
+.card-3d::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,244,205,.34),rgba(255,244,205,.08) 26%,transparent 52%)}
+
+.card-face{position:absolute;inset:4px;--c:calc(var(--u)*5.4)}
+
+.card-face::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
+
+  background:linear-gradient(115deg,transparent calc(var(--mx,50%) - 18%),rgba(255,255,255,.22) var(--mx,50%),transparent calc(var(--mx,50%) + 18%))}
+
+.lyr{transform:translate3d(calc(var(--nx,0)*var(--d,0)*1px),calc(var(--ny,0)*var(--d,0)*1px),0)}
+
+.frame{position:absolute;inset:calc(var(--u)*4.4);border:1px solid rgba(223,197,123,.5);pointer-events:none}
+
+.frame::after{content:'';position:absolute;inset:calc(var(--u)*1.3);border:1px solid rgba(223,197,123,.2)}
+
+.co{position:absolute;width:calc(var(--u)*2);height:calc(var(--u)*2);background:var(--g2);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 8px rgba(223,197,123,.7)}
+
+.c1{top:0;left:0}.c2{top:0;left:100%}.c3{top:100%;left:0}.c4{top:100%;left:100%}
+
+.content{position:absolute;inset:calc(var(--u)*8) calc(var(--u)*6);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
+
+.orn{display:flex;align-items:center;gap:calc(var(--u)*2);width:62%;color:var(--g2);font-size:calc(var(--u)*3)}
+
+.orn::before,.orn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+
+.bism{font-size:calc(var(--u)*4);color:var(--g2)}
+
+.mono{width:64%;height:auto;overflow:visible}
+
+.sub{font-size:calc(var(--u)*3.9);color:#E8DDBD;line-height:1.5}
+
+.names{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+
+.names .nm{font-family:var(--font-t);font-weight:600;font-size:calc(var(--u)*11)}
+
+.names .and{font-family:var(--font-v);font-size:calc(var(--u)*5);color:var(--g2);margin:calc(var(--u)*.4) 0}
+
+.when{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1)}
+
+.when .wk{font-family:var(--font-t);font-size:calc(var(--u)*6);font-weight:600}
+
+.when .dt{font-size:calc(var(--u)*3.8);color:#E8DDBD}
+
+.when .vn{font-size:calc(var(--u)*3.8);color:var(--g2)}
+
+.scroll-hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 2.2vh);left:0;right:0;text-align:center;font-size:.9rem;color:var(--g2);animation:breathe 2.4s ease-in-out infinite}
+
+.scroll-hint span{display:block;font-size:1.3rem;line-height:1}
+
+
+
+/* ---------- الألواح ---------- */
+
+.stack{width:min(92vw,520px);margin:0 auto;display:grid;gap:26px;padding:2vh 0 14vh}
+
+.reveal{opacity:0;transform:translateY(30px);will-change:transform,opacity;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+
+.reveal.in{opacity:1;transform:none}
+
+.reveal.done{will-change:auto}
+
+.panel .inner{padding:34px 22px;text-align:center}
+
+.eyebrow{font-family:var(--font-a);font-size:.85rem;letter-spacing:.2em;color:var(--g2);opacity:.85;margin-bottom:14px}
+
+.h2{font-family:var(--font-t);font-size:1.75rem;font-weight:600;margin-bottom:16px}
+
+.verse{font-size:1.5rem;line-height:2.05;margin:6px 0 4px}
+
+.src{font-size:.95rem;color:var(--g2);opacity:.8;margin-bottom:20px}
+
+.sep{height:1px;width:60%;margin:20px auto;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+
+.poem{font-size:1.2rem;line-height:2.15;color:#E8DDBD}
+
+.host{margin-top:20px;font-size:1.15rem;line-height:1.9;color:#E8DDBD}
+
+.host b{font-family:var(--font-t);font-weight:600}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+
+.cd div{padding:14px 2px 10px;border:1px solid rgba(223,197,123,.3);background:rgba(255,255,255,.025)}
+
+.cd strong{display:block;font-family:var(--font-t);font-size:2rem;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+
+.cd span{font-family:var(--font-a);font-size:.78rem;color:var(--g2)}
+
+.cd-note{margin-top:16px;font-size:1.1rem;color:#E8DDBD}
+
+.loc-name{font-family:var(--font-t);font-size:1.5rem;margin-bottom:6px}
+
+.loc-city{font-size:1.15rem;color:#E8DDBD;margin-bottom:22px}
+
+.notes{list-style:none;display:grid;gap:10px;margin:6px 0 26px}
+
+.notes li{font-size:1.15rem;color:#E8DDBD;display:flex;gap:10px;justify-content:center;align-items:baseline}
+
+.notes li::before{content:'✦';color:var(--g2);font-size:.8rem}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 2.2em;border:0;cursor:pointer;text-decoration:none;
+
+  font-family:var(--font-a);font-weight:600;font-size:1.05rem;color:#2A1F06;
+
+  background:var(--gold-grad);
+
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);transition:transform .2s}
+
+.btn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;
+
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+
+  transform:translateX(-130%);animation:sweep 4.5s ease-in-out infinite;animation-play-state:paused}
+
+.live .btn::after{animation-play-state:running}
+
+.btn:active{transform:scale(.97)}
+
+.btn.ghost{background:transparent;color:var(--g2);box-shadow:inset 0 0 0 1px var(--g3)}
+
+.btn.ghost::after{display:none}
+
+.foot{margin-top:30px;text-align:center;color:var(--g2);font-size:1.05rem;opacity:.85}
+
+.foot .nm2{font-family:var(--font-t);font-size:1.5rem;display:block;margin-top:6px}
+
+
+
+/* ---------- تصميم الخط الزمني التفاعلي الفاخر (Timeline Styling) ---------- */
+
+.tl-container{position:relative;padding:12px 0 8px;margin-top:14px;user-select:none;-webkit-user-select:none}
+
+.tl-track{position:absolute;left:50%;transform:translateX(-50%);width:1px;background:linear-gradient(180deg,transparent,rgba(223,197,123,.38) 10%,rgba(223,197,123,.38) 90%,transparent);z-index:1}
+
+.tl-indicator{position:absolute;left:50%;width:22px;height:22px;border-radius:50%;
+
+  background:radial-gradient(circle at 35% 30%,#FFF7DA 0%,#F3E7C4 20%,#DFC57B 50%,#C9A84C 100%);
+
+  border:2px solid #FFF7DA;
+
+  box-shadow:0 0 16px 3px rgba(243,231,196,.7),0 0 6px rgba(0,0,0,.9);
+
+  transform:translate3d(-50%,0,0);will-change:transform;pointer-events:none;z-index:10}
+
+.tl-indicator::after{content:'';position:absolute;inset:-6px;border-radius:50%;background:rgba(223,197,123,.22);animation:breathe 2s infinite ease-in-out}
+
+
+
+.tl-events{position:relative;z-index:2;display:grid;gap:38px}
+
+.tl-row{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:12px}
+
+.tl-time{font-family:var(--font-a);font-size:1.05rem;color:var(--g2);text-align:left;font-weight:600;white-space:nowrap}
+
+.tl-dot-wrap{display:flex;justify-content:center;align-items:center}
+
+.tl-dot{width:13px;height:13px;border-radius:50%;background:#121216;border:1.5px solid rgba(223,197,123,.6);box-shadow:0 0 8px rgba(201,168,76,.25);transition:all .35s cubic-bezier(.4,0,.2,1)}
+
+.tl-dot.passed{background:var(--gold-grad);border-color:#FFF7DA;box-shadow:0 0 14px rgba(243,231,196,.85);transform:scale(1.2)}
+
+.tl-desc{font-family:var(--font-t);font-size:1.15rem;color:#E8DDBD;text-align:right;font-weight:500;line-height:1.25}
+
+
+
+/* ---------- النافذة الزجاجية ---------- */
+
+.modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+
+.modal.open{visibility:visible;opacity:1}
+
+.modal-bg{position:absolute;inset:0;background:rgba(3,3,5,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+.glass{position:relative;width:min(100%,400px);max-height:92vh;transform:translateY(34px) scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+.modal.open .glass{transform:none}
+
+.glass .inner{position:relative;padding:34px 24px 26px;max-height:calc(92vh - 4px);overflow:auto;text-align:center;
+
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(223,197,123,.08));
+
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);background-color:rgba(18,16,10,.72)}
+
+.close{position:absolute;top:10px;left:12px;width:38px;height:38px;border:0;background:none;color:var(--g2);font-size:1.8rem;line-height:1;cursor:pointer}
+
+.field{display:block;text-align:right;margin-bottom:16px}
+
+.field>span{display:block;font-family:var(--font-a);font-size:.85rem;color:var(--g2);margin-bottom:7px}
+
+.field input[type=text]{width:100%;height:52px;padding:0 16px;font:400 16px var(--font-v);font-size:1.15rem;color:#F5ECD0;background:rgba(0,0,0,.35);border:1px solid rgba(223,197,123,.4);outline:0;border-radius:0}
+
+.field input[type=text]:focus{border-color:var(--g1);box-shadow:0 0 0 3px rgba(223,197,123,.18)}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+
+.choices label{position:relative;cursor:pointer}
+
+.choices input{position:absolute;opacity:0;inset:0}
+
+.choices span{display:block;padding:14px 6px;border:1px solid rgba(223,197,123,.35);font-family:var(--font-a);font-size:.95rem;color:#E8DDBD;transition:.25s}
+
+.choices input:checked+span{background:var(--gold-grad);color:#2A1F06;border-color:transparent}
+
+.choices input:focus-visible+span{outline:2px solid var(--g1);outline-offset:2px}
+
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px}
+
+.stepper button{width:46px;height:46px;border:1px solid rgba(223,197,123,.5);background:rgba(0,0,0,.3);color:var(--g2);font-size:1.5rem;cursor:pointer}
+
+.stepper output{min-width:46px;font-family:var(--font-t);font-size:1.9rem}
+
+.err{color:#ff9d8a;font-size:.95rem;margin:-6px 0 12px}
+
+.m-title{font-family:var(--font-t);font-size:1.6rem;margin-bottom:6px}
+
+.m-sub{font-size:1.05rem;color:#CFC4A3;margin-bottom:22px}
+
+.tick{width:74px;height:74px;margin:0 auto 14px}
+
+.tick circle,.tick path{fill:none;stroke:var(--g2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.actions{display:grid;gap:12px;justify-items:center;margin-top:22px}
+
+
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+
+
+<button id="musicBtn" class="music" aria-label="تشغيل أو إيقاف الموسيقى" aria-pressed="true"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+
+
+
+<!-- ============ البوابة ============ -->
+
+<div id="gate" class="gate" role="button" tabindex="0" aria-label="المس لفتح الدعوة">
+
+  <div class="door door-l"></div><div class="door door-r"></div>
+
+  <div class="rays" id="rays"></div>
+
+  <div class="burst" id="burst"></div>
+
+  <div class="seal-wrap" id="sealWrap">
+
+    <div class="seal-glow" id="sealGlow"></div>
+
+    <div class="seal" id="seal">
+
+      <div class="seal-half h-l"><div class="seal-face"><div class="seal-dots"></div><div class="seal-ring"></div><div class="seal-text"><small>✦</small><b>دعوةُ</b><b>زفاف</b></div></div></div>
+
+      <div class="seal-half h-r"><div class="seal-face"><div class="seal-dots"></div><div class="seal-ring"></div><div class="seal-text"><small>✦</small><b>دعوةُ</b><b>زفاف</b></div></div></div>
+
+    </div>
+
+  </div>
+
+  <p class="gate-hint" id="gateHint">المس الختم لتفتح الدعوة<small>يصاحب الفتح موسيقى هادئة</small></p>
+
+  <div class="flash" id="flash"></div>
+
+</div>
+
+
+
+<!-- ============ المشهد ============ -->
+
+<main id="scene" class="scene">
+
+  <section class="hero">
+
+    <div class="hero-card" id="heroCard">
+
+      <div class="shadow-wrap">
+
+        <div class="card-3d chamfer" id="card">
+
+          <div class="card-face marble chamfer">
+
+            <div class="frame"><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i></div>
+
+            <div class="content">
+
+              <div class="orn lyr" style="--d:-3">✦</div>
+
+              <div class="bism lyr" style="--d:-3">بسم الله الرحمن الرحيم</div>
+
+
+
+              <svg id="mono" class="mono lyr" style="--d:-7" viewBox="28 10 260 150" role="img" aria-label="شعار الحرفين F و R">
+
+                <defs>
+
+                  <linearGradient id="goldG" gradientUnits="userSpaceOnUse" x1="28" y1="10" x2="288" y2="10" spreadMethod="reflect">
+
+                    <stop offset="0" stop-color="#C9A84C"/><stop offset=".35" stop-color="#F3E7C4"/>
+
+                    <stop offset=".62" stop-color="#DFC57B"/><stop offset="1" stop-color="#C9A84C"/>
+
+                  </linearGradient>
+
+                  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+
+                    <feGaussianBlur stdDeviation="2.6" result="b"/>
+
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+                  </filter>
+
+                  <radialGradient id="penG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#F3E7C4"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+
+                </defs>
+
+                <g filter="url(#glow)" fill="none" stroke="url(#goldG)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+
+                  <path class="stroke" d="M110 40Q95 26 62 30L62 130M62 78L98 78"/>
+
+                  <path class="stroke" d="M176 126C150 100 128 82 128 62C128 44 140 36 150 36C160 36 168 44 168 54C168 72 130 90 130 108C130 122 142 130 154 130C170 130 180 116 184 104"/>
+
+                  <path class="stroke" d="M200 130L200 30H224C256 30 256 80 224 80H200M224 80L256 130"/>
+
+                  <path class="stroke" d="M60 148C110 138 130 156 158 148C186 140 206 156 256 148" stroke-width="1.8"/>
+
+                </g>
+
+                <circle id="pen" r="9" fill="url(#penG)" opacity="0"/>
+
+              </svg>
+
+
+
+              <div class="sub lyr" style="--d:-2">يتشرّف بدعوتكم لحضور حفل زفاف</div>
+
+              <div class="names lyr" style="--d:-4">
+
+                <span class="nm gold-text" data-bind="groom"></span>
+
+                <span class="and">و</span>
+
+                <span class="nm gold-text" data-bind="bride"></span>
+
+              </div>
+
+              <div class="when lyr" style="--d:-2">
+
+                <span class="wk gold-text" id="dWeek"></span>
+
+                <span class="dt" id="dDates"></span>
+
+                <span class="vn" id="dTime"></span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="scroll-hint">اسحب للأسفل<span>⌄</span></div>
+
+  </section>
+
+
+
+  <div class="stack">
+
+    <!-- الدعوة -->
+
+    <section class="panel gold-edge chamfer reveal">
+
+      <div class="inner marble chamfer">
+
+        <div class="eyebrow">دعوةُ حُب</div>
+
+        <p class="verse gold-text">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾</p>
+
+        <div class="src">سورة الروم – ٢١</div>
+
+        <div class="sep"></div>
+
+        <p class="poem">في ليلةٍ تتعانقُ فيها الأرواحُ قبلَ الأيادي،
+
+وتُزهرُ فيها الأمنياتُ كما تُزهرُ الورودُ في الربيع،
+
+نفتحُ لكم أبوابَ فرحتِنا
+
+ليكتملَ ببهاءِ حضورِكم نورُ الليلة.</p>
+
+        <p class="host">يتشرّف <b class="gold-text" data-bind="groom"></b> و<b class="gold-text" data-bind="bride"></b>
+
+بدعوتكم لمشاركتهما فرحةَ العمر.</p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- العد التنازلي -->
+
+    <section class="panel gold-edge chamfer reveal">
+
+      <div class="inner marble chamfer">
+
+        <div class="eyebrow">العدّ التنازلي</div>
+
+        <h2 class="h2 gold-text">لليلةِ العُمر</h2>
+
+        <div class="cd" id="cd" aria-live="off">
+
+          <div><strong id="cdD">٠٠</strong><span>يوم</span></div>
+
+          <div><strong id="cdH">٠٠</strong><span>ساعة</span></div>
+
+          <div><strong id="cdM">٠٠</strong><span>دقيقة</span></div>
+
+          <div><strong id="cdS">٠٠</strong><span>ثانية</span></div>
+
+        </div>
+
+        <p class="cd-note" id="cdNote"></p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= ✦ قسم الخط الزمني التفاعلي ✦ ================= -->
+
+    <section class="panel gold-edge chamfer reveal">
+
+      <div class="inner marble chamfer">
+
+        <div class="eyebrow">جدول الحفل</div>
+
+        <h2 class="h2 gold-text">مراسم الليلة المباركة</h2>
+
+        
+
+        <div id="timelineContainer" class="tl-container">
+
+          <!-- الخط العمودي المضيء -->
+
+          <div id="timelineTrack" class="tl-track"></div>
+
+
+
+          <!-- النقطة التفاعلية المتحركة -->
+
+          <div id="activeIndicator" class="tl-indicator"></div>
+
+
+
+          <!-- قائمة الأحداث المجدولة -->
+
+          <div class="tl-events" id="eventsWrapper">
+
+            
+
+            <!-- الحدث 1 -->
+
+            <div class="tl-row">
+
+              <div class="tl-time">٨:٠٠ م</div>
+
+              <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+
+              <div class="tl-desc">استقبال الضيوف الكرام</div>
+
+            </div>
+
+
+
+            <!-- الحدث 2 -->
+
+            <div class="tl-row">
+
+              <div class="tl-time">٩:٣٠ م</div>
+
+              <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+
+              <div class="tl-desc">زفة العروسين المباركة</div>
+
+            </div>
+
+
+
+            <!-- الحدث 3 -->
+
+            <div class="tl-row">
+
+              <div class="tl-time">١٠:٠٠ م</div>
+
+              <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+
+              <div class="tl-desc">مأدبة العشاء الفاخرة</div>
+
+            </div>
+
+
+
+            <!-- الحدث 4 -->
+
+            <div class="tl-row">
+
+              <div class="tl-time">١١:٠٠ م</div>
+
+              <div class="tl-dot-dot-wrap"><div class="tl-dot"></div></div>
+              <div class="tl-desc">الاحتفال وتوديع الأحباب</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الموقع -->
+    <section class="panel gold-edge chamfer reveal">
+      <div class="inner marble chamfer">
+        <div class="eyebrow">مكان الحفل</div>
+        <h2 class="loc-name gold-text" data-bind="venue"></h2>
+        <p class="loc-city" data-bind="city"></p>
+        <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">📍 افتح الموقع في الخرائط</a>
+      </div>
+    </section>
+
+    <!-- التأكيد -->
+    <section class="panel gold-edge chamfer reveal">
+      <div class="inner marble chamfer">
+        <div class="eyebrow">تأكيد الحضور</div>
+        <h2 class="h2 gold-text">يسعدنا حضوركم</h2>
+        <ul class="notes" id="notes"></ul>
+        <button class="btn" id="rsvpBtn" type="button">✦ تأكيد الحضور</button>
+        <div class="foot">مع خالص الحب والتقدير
+          <span class="nm2 gold-text"><span data-bind="groom"></span> &amp; <span data-bind="bride"></span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ نافذة RSVP ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="glass gold-edge chamfer" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="inner chamfer">
+      <button class="close" data-close  type="button" aria-label="إغلاق">×</button>
+
+      <form id="form" novalidate>
+        <h3 class="m-title gold-text" id="mTitle">تأكيد الحضور</h3>
+        <p class="m-sub">يسعدنا معرفة حضوركم</p>
+        <label class="field"><span>الاسم الكريم</span><input type="text" id="gName" autocomplete="name" placeholder="اكتب اسمك"></label>
+        <p class="err" id="gErr" hidden>فضلًا اكتب اسمك أولًا</p>
+        <div class="choices">
+          <label><input type="radio" name="att" value="yes" checked><span>أبشروا، سأحضر</span></label>
+          <label><input type="radio" name="att" value="no"><span>أعتذر عن الحضور</span></label>
+        </div>
+        <div class="field" id="guestsRow"><span>عدد الحضور</span>
+          <div class="stepper"><button type="button" id="gPlus" aria-label="زيادة">+</button><output id="gCount">١</output><button type="button" id="gMinus" aria-label="نقص">−</button></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">إرسال التأكيد</button></div>
+      </form>
+
+      <div id="doneView" hidden>
+        <svg class="tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><path d="M24 41l11 11 21-24"/></svg>
+        <h3 class="m-title gold-text" id="doneTitle"></h3>
+        <p class="m-sub" id="doneText"></p>
+        <div class="actions">
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">إرسال التأكيد عبر واتساب</a>
+          <button class="btn ghost" type="button" data-close>إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(()=>{
+'use strict';
+
+/* ==================== الإعدادات ==================== */
+const CONFIG={
+  groom:'فيصل',
+  bride:'ريم',
+  dateISO:'2027-04-15T20:00:00+03:00',
+  timeZone:'Asia/Riyadh',
+  venue:'قاعة الماسة الملكية',
+  city:'الرياض – حي الياسمين',
+  mapUrl:'https://maps.google.com/?q=24.7136,46.6753',
+  musicUrl:'',
+  whatsapp:'966500000000',
+  notes:['جنة الأطفال منازلهم','نرجو عدم التصوير أثناء الحفل','نأمل الحضور قبل الموعد بنصف ساعة']
+};
+
+/* ==================== أدوات ==================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const toAr=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=!!window.gsap;
+const vibrate=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ==================== حالة الأداء ==================== */
+let heroVis=true,modalOn=false,heroLive=true;
+let floatTw=null,goldTw=null;
+function sync(){setHeroLive(heroVis&&!modalOn);}
+function setHeroLive(on){
+  heroLive=on;
+  document.body.classList.toggle('hero-off',!on);
+  if(floatTw)floatTw.paused(!on);
+  if(goldTw)goldTw.paused(!on);
+  if(on)startTilt();
+}
+
+/* ==================== تعبئة البيانات ==================== */
+$$('[data-bind]').forEach(el=>{const v=CONFIG[el.dataset.bind];if(v!=null)el.textContent=v;});
+document.title=`دعوة زفاف | ${CONFIG.groom} و${CONFIG.bride}`;
+$('#mapBtn').href=CONFIG.mapUrl;
+$('#notes').innerHTML=CONFIG.notes.map(n=>`<li>${n}</li>`).join('');
+
+const target=new Date(CONFIG.dateISO);
+const fmt=(opts,cal)=>{try{return new Intl.DateTimeFormat(`ar-SA-u-ca-${cal}-nu-arab`,{timeZone:CONFIG.timeZone,...opts}).format(target)}catch(e){return ''}};
+const weekday=fmt({weekday:'long'},'gregory');
+const hijri=fmt({day:'numeric',month:'long',year:'numeric'},'islamic-umalqura');
+const greg=fmt({day:'numeric',month:'long',year:'numeric'},'gregory');
+const timeTxt=fmt({hour:'numeric',minute:'2-digit',hour12:true},'gregory');
+$('#dWeek').textContent=weekday;
+$('#dDates').innerHTML=`${hijri}\n${greg}`;
+$('#dTime').textContent=timeTxt?`الساعة ${timeTxt}`:'';
+
+/* ==================== العدّ التنازلي ==================== */
+const cdEls={d:$('#cdD'),h:$('#cdH'),m:$('#cdM'),s:$('#cdS')};
+const cdNote=$('#cdNote');
+function setCd(el,val){
+  const t=toAr(String(val).padStart(2,'0'));
+  if(el.textContent!==t){el.textContent=t;if(el.animate&&!reduce)el.animate([{transform:'translateY(-35%)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});}
+}
+function tickCd(){
+  let diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/864e5);diff%=864e5;
+  const h=Math.floor(diff/36e5);diff%=36e5;
+  const m=Math.floor(diff/6e4);const s=Math.floor((diff%6e4)/1e3);
+  setCd(cdEls.d,d);setCd(cdEls.h,h);setCd(cdEls.m,m);setCd(cdEls.s,s);
+  const note=(target-Date.now()<=0)?'حان الموعد، يسعدنا حضوركم ✦':`${weekday} ${greg}`;
+  if(cdNote.textContent!==note)cdNote.textContent=note;
+}
+tickCd();setInterval(tickCd,1000);
+
+/* ==================== الخط الزمني التفاعلي المربوط بالتمرير ==================== */
+const tlContainer=$('#timelineContainer');
+const tlTrack=$('#timelineTrack');
+const tlIndicator=$('#activeIndicator');
+const tlDots=$$('.tl-dot',tlContainer);
+let tlStartY=0, tlEndY=0, tlDist=0, tlCurrentY=0, tlTargetY=0, tlTicking=false;
+
+function calcTimeline(){
+  if(!tlContainer||!tlDots.length) return;
+  const cRect=tlContainer.getBoundingClientRect();
+  const fRect=tlDots[0].getBoundingClientRect();
+  const lRect=tlDots[tlDots.length-1].getBoundingClientRect();
+
+  tlStartY=(fRect.top+fRect.height/2)-cRect.top;
+  tlEndY=(lRect.top+lRect.height/2)-cRect.top;
+  tlDist=tlEndY-tlStartY;
+
+  tlTrack.style.top=`${tlStartY}px`;
+  tlTrack.style.height=`${tlDist}px`;
+  updateTimelineIndicator();
+}
+
+function updateTimelineIndicator(){
+  if(!tlContainer||!tlDots.length) return;
+  const fRect=tlDots[0].getBoundingClientRect();
+  const lRect=tlDots[tlDots.length-1].getBoundingClientRect();
+  const vh=window.innerHeight;
+  const trigger=vh*0.54;
+
+  const startOff=fRect.top+fRect.height/2;
+  const endOff=lRect.top+lRect.height/2;
+  const span=endOff-startOff;
+
+  let progress=(trigger-startOff)/span;
+  progress=clamp(progress,0,1);
+
+  tlTargetY=tlStartY+(progress*tlDist);
+  tlCurrentY+=(tlTargetY-tlCurrentY)*0.24;
+
+  const halfH=tlIndicator.offsetHeight/2;
+  tlIndicator.style.transform=`translate3d(-50%, ${tlCurrentY-halfH}px, 0)`;
+
+  tlDots.forEach(dot=>{
+    const dRect=dot.getBoundingClientRect();
+    const dY=(dRect.top+dRect.height/2)-tlContainer.getBoundingClientRect().top;
+    if(tlCurrentY>=dY-4){
+      dot.classList.add('passed');
+    }else{
+      dot.classList.remove('passed');
+    }
+  });
+
+  if(Math.abs(tlTargetY-tlCurrentY)>0.1){
+    requestAnimationFrame(updateTimelineIndicator);
+  }else{
+    tlTicking=false;
+  }
+}
+
+function onTimelineScroll(){
+  if(!tlTicking){
+    tlTicking=true;
+    requestAnimationFrame(updateTimelineIndicator);
+  }
+}
+
+window.addEventListener('scroll',onTimelineScroll,{passive:true});
+window.addEventListener('resize',calcTimeline);
+setTimeout(calcTimeline,200);
+
+/* ==================== تجهيز الرخام ==================== */
+function svgUri(w,h,bf,oct,seed,vals){
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='turbulence' baseFrequency='${bf}' numOctaves='${oct}' seed='${seed}'/><feColorMatrix values='${vals}'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`);
+}
+function bake(uri,w,h){
+  return new Promise(res=>{
+    const i=new Image();
+    i.onload=()=>{
+      try{
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(i,0,0,w,h);
+        c.toBlob(b=>res(b?URL.createObjectURL(b):null),'image/png');
+      }catch(e){res(null);}
+    };
+    i.onerror=()=>res(null);
+    i.src=uri;
+  });
+}
+async function bakeMarble(){
+  const root=document.documentElement.style;
+  const a=await bake(svgUri(700,1100,'0.005 0.010',5,11,'0 0 0 0 0.87 0 0 0 0 0.77 0 0 0 0 0.48 -18 0 0 0 1.1'),560,880);
+  if(a)root.setProperty('--vein-a',`url("${a}")`);
+  await new Promise(r=>setTimeout(r,60));
+  const b=await bake(svgUri(700,1100,'0.012 0.018',4,4,'0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -26 0 0 0 1.05'),560,880);
+  if(b)root.setProperty('--vein-b',`url("${b}")`);
+}
+setTimeout(bakeMarble,350);
+
+/* ==================== الجسيمات الذهبية التفاعلية ==================== */
+const cv=$('#fx'),cx=cv.getContext('2d');
+let W=0,H=0;
+const dust=[],sparks=[];
+const COLS=['223,197,123','201,168,76','243,231,196'];
+const sprites=COLS.map(c=>{
+  const s=document.createElement('canvas');s.width=s.height=64;
+  const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.26,`rgba(${c},.85)`);gr.addColorStop(.5,`rgba(${c},.2)`);gr.addColorStop(1,`rgba(${c},0)`);
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return s;
+});
+const ptr={x:-999,y:-999,active:false,down:false,touch:false,at:0,lx:-999,ly:-999};
+let fxRun=false,fxPause=false,lastTs=0,slow=0,qual=1;
+function mkDust(rnd){
+  const bvx=(Math.random()-.5)*.25,bvy=-(.12+Math.random()*.35);
+  return{x:Math.random()*W,y:rnd?Math.random()*H:H+10,bvx,bvy,vx:bvx,vy:bvy,r:.5+Math.random()*1.9,a:.25+Math.random()*.6,tw:Math.random()*6.28,ts:.02+Math.random()*.04,ci:(Math.random()*3)|0,g:0};
+}
+function resize(){
+  W=innerWidth;H=innerHeight;
+  cv.width=W;cv.height=H;
+  const n=Math.round(Math.min(reduce?30:100,W*H/9000));
+  while(dust.length<n)dust.push(mkDust(true));
+  if(dust.length>n)dust.length=n;
+}
+function burst(x,y,n,pow){
+  if(fxPause)return;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.283,sp=pow*(.25+Math.random());
+    sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,max:40+Math.random()*55,r:.8+Math.random()*2.2,ci:(Math.random()*3)|0});
+  }
+  if(sparks.length>400)sparks.splice(0,sparks.length-400);
+}
+function frame(ts){
+  if(fxPause){fxRun=false;cx.clearRect(0,0,W,H);return;}
+  const dt=ts-lastTs;lastTs=ts;
+  if(dt>28&&dt<250)slow++;else if(slow>0)slow--;
+  if(slow>40&&qual>.35){qual*=.8;slow=0;}
+
+  cx.clearRect(0,0,W,H);
+  cx.globalCompositeOperation='lighter';
+  const now=performance.now();
+  const gather=ptr.down&&now-ptr.at>200;
+  const R=ptr.touch?190:150,R2=R*R;
+  const lim=Math.max(12,Math.floor(dust.length*qual*(heroLive?1:.65)));
+  for(let i=0;i<lim;i++){
+    const p=dust[i];
+    if(ptr.active){
+      const dx=ptr.x-p.x,dy=ptr.y-p.y,d2=dx*dx+dy*dy;
+      if(d2<R2&&d2>1){
+        const d=Math.sqrt(d2),f=(1-d/R)*Math.min(1,d/40),ux=dx/d,uy=dy/d;
+        if(gather){p.vx+=ux*f*.95-uy*f*.5;p.vy+=uy*f*.95+ux*f*.5;p.vx*=.94;p.vy*=.94;}
+        else if(!ptr.down){p.vx-=ux*f*.3;p.vy-=uy*f*.3;}
+        p.g=1;
+      }
+    }
+    p.vx+=(p.bvx-p.vx)*.015;p.vy+=(p.bvy-p.vy)*.015;
+    const sp=p.vx*p.vx+p.vy*p.vy;
+    if(sp>64){const k=8/Math.sqrt(sp);p.vx*=k;p.vy*=k;}
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.y<-10){p.y=H+10;p.x=Math.random()*W;}
+    if(p.y>H+14)p.y=-8;
+    if(p.x<-10)p.x=W+10;else if(p.x>W+10)p.x=-10;
+    p.tw+=p.ts;p.g*=.93;
+    const a=Math.min(1,p.a*(.55+.45*Math.sin(p.tw))*(1+p.g*1.4)),sz=p.r*7;
+    cx.globalAlpha=a;
+    cx.drawImage(sprites[p.ci],p.x-sz/2,p.y-sz/2,sz,sz);
+  }
+  for(let i=sparks.length-1;i>=0;i--){
+    const s=sparks[i];
+    s.life++;
+    if(s.life>=s.max){sparks.splice(i,1);continue;}
+    s.vx*=.965;s.vy=s.vy*.965+.03;s.x+=s.vx;s.y+=s.vy;
+    const sz=s.r*6.5;
+    cx.globalAlpha=1-s.life/s.max;
+    cx.drawImage(sprites[s.ci],s.x-sz/2,s.y-sz/2,sz,sz);
+  }
+  cx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+function startFx(){if(fxRun||fxPause)return;fxRun=true;lastTs=performance.now();requestAnimationFrame(frame);}
+resize();startFx();
+
+let rzT;
+addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(innerWidth-W)>40||Math.abs(innerHeight-H)>180)resize();},250);});
+
+addEventListener('pointerdown',e=>{
+  ptr.x=e.clientX;ptr.y=e.clientY;ptr.active=true;ptr.down=true;ptr.touch=e.pointerType==='touch';ptr.at=performance.now();
+  burst(e.clientX,e.clientY,reduce?6:20,3.4);
+  const R=170;
+  for(const p of dust){
+    const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy);
+    if(d<R&&d>1){const f=1-d/R;p.vx+=dx/d*f*7;p.vy+=dy/d*f*7;p.g=1;}
+  }
+},{passive:true});
+addEventListener('pointermove',e=>{
+  ptr.x=e.clientX;ptr.y=e.clientY;ptr.active=true;ptr.touch=e.pointerType==='touch';
+  if(Math.hypot(ptr.x-ptr.lx,ptr.y-ptr.ly)>16){ptr.lx=ptr.x;ptr.ly=ptr.y;burst(ptr.x,ptr.y,1,.9);}
+},{passive:true});
+const ptrUp=e=>{ptr.down=false;if(e.pointerType==='touch')ptr.active=false;};
+addEventListener('pointerup',ptrUp,{passive:true});
+addEventListener('pointercancel',ptrUp,{passive:true});
+document.addEventListener('mouseleave',()=>{ptr.active=false;ptr.down=false;});
+
+/* ==================== الإمالة ثلاثية الأبعاد ==================== */
+const card=$('#card');
+const T={x:0,y:0,px:0,py:0,gx:0,gy:0,ptrAt:0,gyroAt:0,touchDown:false,b0:null,g0:null};
+addEventListener('pointermove',e=>{
+  T.px=clamp((e.clientX/innerWidth-.5)*2,-1,1);
+  T.py=clamp((e.clientY/innerHeight-.5)*2,-1,1);
+  T.ptrAt=performance.now();
+},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')T.touchDown=true;},{passive:true});
+const tUp=e=>{if(e.pointerType==='touch'){T.touchDown=false;T.ptrAt=0;T.px=0;T.py=0;}};
+addEventListener('pointerup',tUp,{passive:true});
+addEventListener('pointercancel',tUp,{passive:true});
+document.addEventListener('mouseleave',()=>{T.ptrAt=0;});
+
+function onOrient(e){
+  if(e.beta==null||e.gamma==null)return;
+  if(T.b0==null){T.b0=e.beta;T.g0=e.gamma;}
+  T.b0+=(e.beta-T.b0)*.002;T.g0+=(e.gamma-T.g0)*.002;
+  T.gx=clamp((e.gamma-T.g0)/22,-1,1);
+  T.gy=clamp((e.beta-T.b0)/22,-1,1);
+  T.gyroAt=performance.now();
+}
+async function enableGyro(){
+  try{
+    if(!('DeviceOrientationEvent' in window))return;
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      const r=await DeviceOrientationEvent.requestPermission();
+      if(r!=='granted')return;
+    }
+    addEventListener('deviceorientation',onOrient,true);
+  }catch(e){}
+}
+let tiltOn=false;
+function tiltLoop(t){
+  if(!heroLive){tiltOn=false;return;}
+  const now=performance.now();
+  let tx,ty;
+  if(T.touchDown||(T.ptrAt&&now-T.ptrAt<2500)){tx=T.px;ty=T.py;}
+  else if(now-T.gyroAt<400){tx=T.gx;ty=T.gy;}
+  else if(reduce){tx=0;ty=0;}
+  else{tx=Math.sin(t/1800)*.38;ty=Math.cos(t/2300)*.26;}
+  T.x+=(tx-T.x)*.08;T.y+=(ty-T.y)*.08;
+  card.style.transform=`rotateX(${(-T.y*13).toFixed(2)}deg) rotateY(${(T.x*17).toFixed(2)}deg)`;
+  card.style.setProperty('--nx',T.x.toFixed(3));
+  card.style.setProperty('--ny',T.y.toFixed(3));
+  card.style.setProperty('--mx',(50+T.x*46).toFixed(1)+'%');
+  card.style.setProperty('--my',(38+T.y*40).toFixed(1)+'%');
+  card.style.setProperty('--ang',(135+T.x*75+T.y*40).toFixed(1)+'deg');
+  requestAnimationFrame(tiltLoop);
+}
+function startTilt(){if(!tiltOn){tiltOn=true;requestAnimationFrame(tiltLoop);}}
+startTilt();
+
+/* ==================== الصوت ==================== */
+const audio=(()=>{
+  let ctx,musicG,sfxG,delay,on=true,started=false,el=null,elT=null,synth=false,t0=0,nextChord=0,nextBell=0,chordN=0;
+  const m2f=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[[50,57,60,64],[46,53,57,62],[43,50,58,62],[45,52,55,61]];
+  const btn=$('#musicBtn');
+  function ui(){btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',String(on));}
+  function init(){
+    if(ctx)return true;
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    ctx=new AC();
+    musicG=ctx.createGain();musicG.gain.value=0;musicG.connect(ctx.destination);
+    sfxG=ctx.createGain();sfxG.gain.value=.9;sfxG.connect(ctx.destination);
+    delay=ctx.createDelay(1);delay.delayTime.value=.46;
+    const fb=ctx.createGain();fb.gain.value=.38;
+    const wet=ctx.createGain();wet.gain.value=.5;
+    delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(musicG);
+    return true;
+  }
+  function pad(m,t,dur){
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=950;f.connect(musicG);
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.032,t+2.6);
+    g.gain.setValueAtTime(.032,t+dur-1.4);
+    g.gain.linearRampToValueAtTime(0,t+dur+1.6);
+    g.connect(f);
+    [-7,6].forEach(dt=>{
+      const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=m2f(m);o.detune.value=dt;
+      o.connect(g);o.start(t);o.stop(t+dur+1.7);
+    });
+  }
+  function bell(f,t,v){
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);
+    g.connect(musicG);g.connect(delay);
+    [[1,1],[2,.25],[3.01,.08]].forEach(([k,a])=>{
+      const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*k;
+      const og=ctx.createGain();og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+2.7);
+    });
+  }
+  function sched(){
+    if(!ctx||ctx.state!=='running'&&ctx.state!=='suspended')return;
+    const now=ctx.currentTime;
+    while(nextChord<now+2){CH[chordN%4].forEach(m=>pad(m,nextChord,8));chordN++;nextChord+=8;}
+    while(nextBell<now+1){
+      const idx=Math.max(0,Math.floor((nextBell-t0)/8))%4;
+      if(Math.random()<.72){
+        const arr=CH[idx],m=arr[(Math.random()*arr.length)|0]+(Math.random()<.5?24:12);
+        bell(m2f(m),nextBell,.045+Math.random()*.03);
+      }
+      nextBell+=.5;
+    }
+  }
+  function startSynth(){
+    synth=true;t0=ctx.currentTime+.1;nextChord=t0;nextBell=t0+2.5;chordN=0;
+    sched();setInterval(sched,400);
+  }
+  function rampEl(to){
+    clearInterval(elT);
+    elT=setInterval(()=>{
+      if(!el)return clearInterval(elT);
+      el.volume=clamp(el.volume+(to-el.volume)*.12,0,1);
+      if(Math.abs(to-el.volume)<.015){el.volume=to;clearInterval(elT);if(to===0)el.pause();}
+    },60);
+  }
+  function fade(v,tc){if(musicG)musicG.gain.setTargetAtTime(v,ctx.currentTime,tc);}
+  async function start(){
+    if(!on)return;
+    if(!init())return;
+    if(ctx.state==='suspended')ctx.resume();
+    started=true;
+    if(CONFIG.musicUrl){
+      try{
+        el=el||Object.assign(new Audio(CONFIG.musicUrl),{loop:true,preload:'auto'});
+        el.volume=0;await el.play();rampEl(.85);return;
+      }catch(e){el=null;}
+    }
+    if(!synth)startSynth();
+    fade(.6,1.2);
+  }
+  function toggle(){
+    on=!on;ui();
+    if(!started)return;
+    if(on){
+      if(ctx&&ctx.state==='suspended')ctx.resume();
+      if(el){el.play().catch(()=>{});rampEl(.85);}else fade(.6,.4);
+    }else{
+      if(el)rampEl(0);else fade(0,.15);
+    }
+  }
+  function tone(f,t,dur,v){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+dur+.05);
+  }
+  function sfxBreak(){
+    if(!on||!ctx)return;
+    const t=ctx.currentTime,len=Math.floor(ctx.sampleRate*.6);
+    const buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+    const n=ctx.createBufferSource();n.buffer=buf;
+    const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;
+    const ng=ctx.createGain();ng.gain.value=.5;
+    n.connect(hp);hp.connect(ng);ng.connect(sfxG);n.start(t);
+    const o=ctx.createOscillator();o.type='sine';
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(38,t+.55);
+    const og=ctx.createGain();og.gain.setValueAtTime(.9,t);og.gain.exponentialRampToValueAtTime(.001,t+.6);
+    o.connect(og);og.connect(sfxG);o.start(t);o.stop(t+.7);
+    [880,1318.5,1760,2637,3520].forEach((f,i)=>tone(f,t+.05+i*.06,1.8,.07));
+  }
+  function chime(){
+    if(!on||!ctx)return;
+    const t=ctx.currentTime;
+    [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,t+i*.09,1.4,.09));
+  }
+  function tick(){if(!on||!ctx)return;tone(1400,ctx.currentTime,.12,.04);}
+  btn.addEventListener('click',e=>{e.stopPropagation();toggle();});
+  ui();
+  return{start,sfxBreak,chime,tick,init};
+})();
+
+/* ==================== رسم الشعار بالذهب الحي ==================== */
+const monoPaths=$$('#mono .stroke');
+monoPaths.forEach(p=>{
+  const len=p.getTotalLength();
+  p._len=len;
+  p.style.strokeDasharray=`${len} ${len*3}`;
+  p.style.strokeDashoffset=len*1.05;
+});
+function drawMonogram(){
+  const pen=$('#pen');
+  if(!hasG||reduce){
+    monoPaths.forEach(p=>{p.style.transition='stroke-dashoffset 2.2s ease';p.style.strokeDashoffset=0;});
+    return;
+  }
+  goldTw=gsap.to('#goldG',{attr:{x1:288,x2:548},duration:6,ease:'none',repeat:-1});
+  if(!heroLive)goldTw.paused(true);
+  const tl=gsap.timeline();
+  monoPaths.forEach((p,i)=>{
+    const len=p._len,o={t:0};
+    tl.to(o,{t:1,duration:i===3?1.2:(i===1?1.6:1.1),ease:'power1.inOut',
+      onStart(){pen.setAttribute('opacity',1);},
+      onUpdate(){
+        p.style.strokeDashoffset=len*1.05*(1-o.t);
+        const pr=Math.max(0,1-1.05*(1-o.t));
+        const pt=p.getPointAtLength(len*pr);
+        pen.setAttribute('cx',pt.x);pen.setAttribute('cy',pt.y);
+      }},i===0?0:'>-0.1');
+  });
+  tl.to(pen,{attr:{opacity:0},duration:.6});
+}
+
+/* ==================== فتح الدعوة ==================== */
+const gate=$('#gate'),scene=$('#scene');
+let opened=false;
+function startFloat(){
+  if(hasG&&!reduce){
+    floatTw=gsap.to('#heroCard',{y:-9,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+    if(!heroLive)floatTw.paused(true);
+  }
+}
+function finishOpen(){
+  gate.style.display='none';
+  document.body.classList.add('opened');
+  window.scrollTo(0,0);
+  calcTimeline();
+}
+function openInvitation(){
+  if(opened)return;
+  opened=true;
+  audio.start();audio.sfxBreak();enableGyro();vibrate([30,40,70]);
+
+  if(!hasG||reduce){
+    scene.style.visibility='visible';scene.style.opacity='1';
+    finishOpen();drawMonogram();
+    return;
+  }
+  const r=$('#sealWrap').getBoundingClientRect();
+  const cxp=r.left+r.width/2,cyp=r.top+r.height/2;
+  gsap.killTweensOf(['#seal','#sealGlow','#gateHint']);
+  gsap.set('#heroCard',{opacity:0});
+  const tl=gsap.timeline();
+  tl.to('#gateHint',{opacity:0,duration:.35,animation:'none'},0)
+    .to('#sealWrap',{x:3,duration:.045,repeat:9,yoyo:true,ease:'none'},0)
+    .to('#sealGlow',{scale:1.9,opacity:1,duration:.45,ease:'power2.in'},0)
+    .add(()=>burst(cxp,cyp,reduce?30:110,8),.45)
+    .fromTo('#burst',{scale:.1,opacity:1},{scale:9,opacity:0,duration:1.2,ease:'power2.out'},.45)
+    .fromTo('#rays',{opacity:.9,scale:.3,rotate:0},{opacity:0,scale:1.3,rotate:50,duration:1.6,ease:'power2.out'},.45)
+    .fromTo('#flash',{opacity:0},{opacity:.5,duration:.08,yoyo:true,repeat:1},.45)
+    .to('.h-l',{x:-150,y:230,rotate:-38,opacity:0,duration:1,ease:'power2.in'},.45)
+    .to('.h-r',{x:150,y:260,rotate:32,opacity:0,duration:1,ease:'power2.in'},.45)
+    .to('#sealGlow',{opacity:0,duration:.6},.9)
+    .set('#scene',{autoAlpha:1},.9)
+    .to('.door-l',{xPercent:-101,duration:1.7,ease:'power3.inOut'},1.05)
+    .to('.door-r',{xPercent:101,duration:1.7,ease:'power3.inOut'},1.05)
+    .fromTo('#heroCard',{opacity:0,scale:.5,y:80,rotationX:35,transformPerspective:900},
+                        {opacity:1,scale:1,y:0,rotationX:0,duration:2.3,ease:'expo.out'},1.3)
+    .add(drawMonogram,2.3)
+    .add(()=>{finishOpen();startFloat();},3.0);
+}
+gate.addEventListener('click',openInvitation);
+gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
+
+if(hasG&&!reduce){
+  gsap.to('#seal',{scale:1.045,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('#sealGlow',{scale:1.25,opacity:1,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('#seal',{rotationY:16,rotationX:-6,duration:2.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
+}
+gate.addEventListener('pointermove',e=>{
+  if(!hasG||opened||reduce)return;
+  gsap.to('#sealWrap',{rotationY:(e.clientX/innerWidth-.5)*26,rotationX:-(e.clientY/innerHeight-.5)*22,duration:.5,overwrite:'auto',transformPerspective:700});
+},{passive:true});
+
+/* ==================== مراقبة الظهور ==================== */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    const el=en.target;
+    el.classList.toggle('live',en.isIntersecting);
+    if(en.isIntersecting&&!el.classList.contains('in')){
+      el.classList.add('in');
+      el.addEventListener('transitionend',()=>el.classList.add('done'),{once:true});
+      calcTimeline();
+    }
+  }),{threshold:.05,rootMargin:'0px 0px 8% 0px'});
+  $$('.reveal').forEach(el=>io.observe(el));
+
+  new IntersectionObserver(([en])=>{heroVis=en.isIntersecting;sync();}).observe($('.hero'));
+}else $$('.reveal').forEach(el=>el.classList.add('in','live'));
+
+/* ==================== نافذة تأكيد الحضور ==================== */
+const modal=$('#modal'),form=$('#form'),doneView=$('#doneView');
+let guests=1,lastFocus=null;
+function goldConfetti(){
+  if(!window.confetti)return;
+  const colors=['#DFC57B','#C9A84C','#F3E7C4','#FFF7DA','#8A6D25'];
+  const base={colors,zIndex:300,disableForReducedMotion:true,scalar:1.1,ticks:260,gravity:.9};
+  const fire=(r,o)=>confetti({...base,origin:{x:.5,y:.62},particleCount:Math.floor(220*r),...o});
+  fire(.25,{spread:26,startVelocity:58});
+  fire(.2,{spread:60});
+  fire(.35,{spread:100,decay:.91,scalar:.9});
+  fire(.1,{spread:120,startVelocity:30,decay:.92,scalar:1.3});
+  fire(.1,{spread:120,startVelocity:45});
+  setTimeout(()=>{
+    confetti({...base,particleCount:55,angle:60,spread:62,origin:{x:0,y:.78}});
+    confetti({...base,particleCount:55,angle:120,spread:62,origin:{x:1,y:.78}});
+  },260);
+}
+function openModal(){
+  lastFocus=document.activeElement;
+  form.hidden=false;doneView.hidden=true;
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');
+  modalOn=true;sync();fxPause=true;
+  audio.tick();
+  if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('#gName').focus({preventScroll:true}),350);
+}
+function closeModal(){
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+  modalOn=false;sync();fxPause=false;startFx();
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+$('#rsvpBtn').addEventListener('click',openModal);
+$$('[data-close]',modal).forEach(b=>b.addEventListener('click',closeModal));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+$('#gPlus').addEventListener('click',()=>{guests=Math.min(10,guests+1);$('#gCount').textContent=toAr(guests);audio.tick();});
+$('#gMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);$('#gCount').textContent=toAr(guests);audio.tick();});
+$$('input[name=att]',form).forEach(r=>r.addEventListener('change',()=>{
+  $('#guestsRow').hidden=form.elements.att.value==='no';audio.tick();
+}));
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#gName').value.trim();
+  if(!name){$('#gErr').hidden=false;$('#gName').focus();return;}
+  $('#gErr').hidden=true;
+  const attend=form.elements.att.value==='yes';
+  const n=attend?guests:0;
+  try{localStorage.setItem('wedding-rsvp',JSON.stringify({name,attend,guests:n,at:Date.now()}));}catch(err){}
+
+  $('#doneTitle').textContent=attend?'تم تسجيل حضورك':'شكرًا لك';
+  $('#doneText').textContent=attend
+    ?`أهلًا بك ${name}، يسعدنا حضورك${n>1?` ومن معك (${toAr(n)} أشخاص)`:''}. لإبلاغ العروسين اضغط الزر أدناه.`
+    :`نقدّر لك ردّك يا ${name}، وستظل بقلوبنا. لإبلاغ العروسين اضغط الزر أدناه.`;
+
+  const msg=attend
+    ?`السلام عليكم، أنا ${name} أؤكد حضوري حفل زفاف ${CONFIG.groom} و${CONFIG.bride}. عدد الحضور: ${toAr(n)}.`
+    :`السلام عليكم، أنا ${name} أعتذر عن عدم الحضور، وأتمنى لكما السعادة. مبارك مقدمًا.`;
+  const wa=$('#waBtn');
+  if(CONFIG.whatsapp)
+  {wa.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;wa.hidden=false;}
+  else wa.hidden=true;
+
+  form.hidden=true;doneView.hidden=false;
+  if(attend){audio.chime();goldConfetti();vibrate(40);}else audio.tick();
+});
+})();
+</script>
+</body>
+</html>
+```
